@@ -27,6 +27,10 @@ transient+='|connection reset by peer|connection refused|unexpected EOF|broken p
 transient+='|failed to fetch oauth token|failed to authorize|failed to do request'
 transient+='|[Tt]emporary failure in name resolution|no such host|server misbehaving'
 transient+='|net/http: request canceled|TLS handshake|could not resolve host|Could not resolve host'
+# GHCR answers a push with "unknown blob" when a layer it has just received or
+# mounted is not yet visible to the manifest upload; the same push succeeds
+# when repeated (Own stack run 51168305580 failed so twice).
+transient+='|unknown blob|blob unknown|blob upload unknown'
 # The same from inside a build: apt, git, Maven and the Go module proxy.
 transient+='|Temporary failure resolving|Could not connect to|Connection timed out|Connection reset'
 transient+='|Failed to fetch http|Could not transfer artifact|Transfer failed|proxy\.golang\.org.*(timeout|5[0-9][0-9])'
