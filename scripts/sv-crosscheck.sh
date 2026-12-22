@@ -91,7 +91,7 @@ docker run -d --name "$SUB" "${SUB_NET[@]}" --cap-add NET_RAW \
     --sample-every "$SAMPLE_EVERY" "${SUB_UDP[@]+"${SUB_UDP[@]}"}" >/dev/null
 
 deadline=$((SECONDS + 30))
-until docker logs "$SUB" 2>/dev/null | grep -q '"event":"ready"'; do
+until docker logs "$SUB" 2>/dev/null | grep '"event":"ready"' >/dev/null; do
     [ $SECONDS -lt $deadline ] || { echo "FAIL subscriber not ready"; docker logs "$SUB" || true; exit 1; }
     sleep 0.2
 done

@@ -142,7 +142,7 @@ if has ied-client; then
     out=$(docker run --rm --entrypoint "$A-ied-client" "${IMAGE}" --remote-tsel 0001 --host 192.0.2.1 2>/dev/null) || code=$?
     at "tsel.$A-ied-client" "$A" ""
     if [ "$code" = 4 ]; then
-        if echo "$out" | grep -q '"code":"unsupported"'; then pass "$A-ied-client: --remote-tsel unsupported (exit 4)"
+        if grep -q '"code":"unsupported"' <<<"$out"; then pass "$A-ied-client: --remote-tsel unsupported (exit 4)"
         else fail "$A-ied-client: --remote-tsel exit 4 without the unsupported event: $out"; fi
     else
         for tsel in "01 01" "0001 00000001"; do
