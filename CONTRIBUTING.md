@@ -3,6 +3,7 @@
 Branches and pull requests; `main` is protected. Read [AGENTS.md](AGENTS.md)
 for where the truth lives and the hard rules, and [REQUIREMENTS.md](REQUIREMENTS.md)
 R1: nothing outside `own/` knows a library under test.
+What each test covers is in [TESTING.md](TESTING.md).
 
 Before a pull request:
 

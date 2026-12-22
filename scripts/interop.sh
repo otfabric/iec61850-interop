@@ -136,7 +136,7 @@ sv_known() {
     if out=$("$SCRIPTS/sv-crosscheck.sh" "$@" 2>&1); then
         waiver "${SV_SMPMOD_WAIVER}" subscriber@libiec61850 "${SV_SMPMOD_EVIDENCE}" false
         fail "known limitation no longer reproduces, update capabilities.json: ${out#PASS }"
-    elif echo "$out" | grep -q "received 0 of"; then
+    elif grep -q "received 0 of" <<<"$out"; then
         out="${out%%:*}"
         waiver "${SV_SMPMOD_WAIVER}" subscriber@libiec61850 "${SV_SMPMOD_EVIDENCE}" true
         echo -e "${YELLOW}KNOWN${RESET} known limitation reproduced: ${out#FAIL }"
@@ -191,8 +191,8 @@ udp_known() {
     if out=$(TRANSPORT=udp "$SCRIPTS/$proto-crosscheck.sh" "$@" 2>&1); then
         waiver "${UDP_APDU_WAIVER}" libiec61850@libiec61850 "${UDP_APDU_EVIDENCE}" false
         fail "known limitation no longer reproduces, update capabilities.json: ${out#PASS }"
-    elif echo "$out" | grep -qF "reject reasons ['malformed']" &&
-         echo "$out" | grep -qE "0 frames with stNum 1|received 0 of"; then
+    elif grep -qF "reject reasons ['malformed']" <<<"$out" &&
+         grep -qE "0 frames with stNum 1|received 0 of" <<<"$out"; then
         out="${out%%:*}"
         waiver "${UDP_APDU_WAIVER}" libiec61850@libiec61850 "${UDP_APDU_EVIDENCE}" true
         echo -e "${YELLOW}KNOWN${RESET} known limitation reproduced: ${out#FAIL }"
