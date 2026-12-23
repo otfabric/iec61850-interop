@@ -414,9 +414,11 @@ int main(int argc, char** argv)
                 next = now + period_ns;
             }
         }
-        /* Sleep until the next frame, or until stdin has a line. */
+        /* Sleep until the next frame, or until stdin has a line. One reading of the clock: read twice, the
+         * deadline could pass between the comparison and the subtraction, and the wait wrap to centuries. */
         struct pollfd pf = { STDIN_FILENO, POLLIN, 0 };
-        uint64_t wait_ns = next > mono_ns() ? next - mono_ns() : 0;
+        uint64_t at = mono_ns();
+        uint64_t wait_ns = next > at ? next - at : 0;
         struct timespec ts = { (time_t) (wait_ns / 1000000000ULL), (long) (wait_ns % 1000000000ULL) };
         int n = ppoll(stdin_open ? &pf : NULL, stdin_open ? 1 : 0, &ts, NULL);
         if (n <= 0 || !(pf.revents & (POLLIN | POLLHUP))) continue;
