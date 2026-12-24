@@ -14,15 +14,15 @@
 # against both).
 
 ARG RUST_DIGEST=sha256:6258907abe69656e41cd992e0b705cdcfabcbbe3db374f92ed2d47121282d4a1
-ARG DEBIAN_DIGEST=sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818
+ARG DEBIAN_DIGEST=sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # ---------------------------------------------------------------------------
 # Stage 1: build the adapter programs
 # ---------------------------------------------------------------------------
 FROM rust:1.95.0-bookworm@${RUST_DIGEST} AS build
 
-# csp0924/iec61850-rust v0.2.0 (v0.2.0-0-gd4e8952)
-ARG IEC61850_RUST_SHA=d4e895217f367ed4caebf21611d2c16ee46035c0
+# csp0924/iec61850-rust v0.4.0-1-g824e96e (one test-only commit after v0.4.0)
+ARG IEC61850_RUST_SHA=824e96eac2b5aa49061e407d39c67321a9adfc86
 
 WORKDIR /src
 COPY adapters/iec61850-rust/Cargo.toml adapters/iec61850-rust/Cargo.lock ./

@@ -146,7 +146,7 @@ fn main() {
             "event": "goose",
             "gocbRef": pdu.gocb_ref,
             "datSet": pdu.dat_set,
-            "goID": pdu.go_id.clone().unwrap_or_default(),
+            "goID": pdu.go_id,
             "appID": format!("0x{:04x}", gf.header.app_id),
             "dst": typed::format_mac(&gf.header.dst_mac),
             "src": typed::format_mac(&gf.header.src_mac),
@@ -158,7 +158,7 @@ fn main() {
             "simulation": sim,
             "ndsCom": pdu.nds_com,
             "numDatSetEntries": pdu.all_data.len(),
-            "t": timefmt::format_utc_ns(&pdu.t),
+            "t": timefmt::format_utc_ns(&pdu.t.to_bytes()),
             "values": values,
         });
         jl::emit(&ev);

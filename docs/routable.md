@@ -99,8 +99,7 @@ What libiec61850 does, at the pinned revision (`fixtures/capabilities.json`
 |---|---|
 | `--session-version 1` on a publisher | unsupported (exit 4): `RSession` sends version 2 only, no function sets the version. Subscribers accept both versions |
 | `--mac hmac-sha256-80` | the encoder sends no signature, the decoder refuses every SPDU |
-| `--mac hmac-sha256-256` on a publisher | the signature length octet is 16 before a 32-octet MAC; a receiver that checks it refuses the SPDU |
-| APDU length | written two octets too long; libiec61850 refuses the SPDUs of its own publisher as `malformed`, so libiec61850 → libiec61850 is a known failure in `scripts/interop.sh` |
+| APDU length | counts its own two octets, sent and received. Up to 1.6.2 `RSession` sent it so and read it as the length of the APDU alone, and refused its own SPDUs; since 1.6.3 it refuses an SPDU whose length is that of the APDU alone |
 | replay | no replay window: a replayed SPDU is accepted, no `reject` of reason `replay` |
 | `--allow-unsecured` | no effect on version 2: an SPDU without a key is always refused |
 | `--simulation` on the GOOSE publisher | only together with `--test`: libiec61850 writes goosePdu field [7] into the simulation octet of the payload |
@@ -117,6 +116,10 @@ unsecured SPDUs with `--key-id 0`, multicast with `--group`,
 `--mcast-iface` and `--ttl`. The `from` of a `goose` and of a `reject`
 event is the sender's `address:port`, IPv4 or IPv6, as go-iec61850's
 `Transport` reports it (`Frame.From`, from v1.20.0).
+
+go-iec61850 v1.38.0 writes the APDU length without its own two octets, so
+libiec61850 1.6.3 refuses its SPDUs as `malformed` (dscsystems' subscribers
+accept both forms). It reads both, so it receives every publisher here.
 
 ## What this is not
 

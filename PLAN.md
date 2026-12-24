@@ -8,7 +8,7 @@ The master roadmap for the entire OTFabric IEC 61850 MMS stack is described in
 
 ---
 
-## Current release: v1.8.0
+## Current release: v1.8.1
 
 The images, their commands and the fixture revisions are in
 [docs/CAPABILITIES.md](docs/CAPABILITIES.md), generated from

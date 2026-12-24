@@ -145,7 +145,9 @@ pub fn smp_mod_name(m: SmpMod) -> Value {
         SmpMod::PerNominalPeriod => json!("samples-per-period"),
         SmpMod::SamplesPerSecond => json!("samples-per-second"),
         SmpMod::SecondsPerSample => json!("seconds-per-sample"),
-        SmpMod::Unknown(b) => json!(b),
+        SmpMod::Unknown(n) => json!(n),
+        // SmpMod is non-exhaustive; a value this adapter has no name for.
+        other => json!(format!("{other:?}")),
     }
 }
 

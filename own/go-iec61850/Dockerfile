@@ -16,12 +16,12 @@
 # for local work.
 
 ARG BASE_REGISTRY=docker.io/library
-# golang:1.27.3-bookworm and debian:bookworm-slim, multi-arch indexes
+# golang:1.27.5-bookworm and debian:bookworm-slim, multi-arch indexes
 # (linux/amd64 and linux/arm64), as versions.yaml base_images.
-ARG GOLANG_DIGEST=sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5
-ARG DEBIAN_DIGEST=sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818
+ARG GOLANG_DIGEST=sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
+ARG DEBIAN_DIGEST=sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
-FROM ${BASE_REGISTRY}/golang:1.27.3-bookworm@${GOLANG_DIGEST} AS build
+FROM ${BASE_REGISTRY}/golang:1.27.5-bookworm@${GOLANG_DIGEST} AS build
 
 ARG UPSTREAM_VERSION
 ARG UPSTREAM_SHA

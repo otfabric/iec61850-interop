@@ -9,7 +9,7 @@
 # finding: generic MMS server API is only in src/mms/inc_private/). The source
 # tree is therefore retained through the adapter-build stage.
 
-ARG DEBIAN_DIGEST=sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818
+ARG DEBIAN_DIGEST=sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # ---------------------------------------------------------------------------
 # Stage 1: build libIEC61850 from a pinned commit
@@ -17,8 +17,8 @@ ARG DEBIAN_DIGEST=sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca
 FROM debian:bookworm-slim@${DEBIAN_DIGEST} AS libiec61850-build
 
 ARG LIBIEC61850_REPO=https://github.com/mz-automation/libiec61850.git
-# mz-automation/libiec61850 HEAD (v1.6.2.1-89-g6e265c54)
-ARG LIBIEC61850_SHA=6e265c54af66ea686453b6d31c4dcce1cf7ad2bd
+# mz-automation/libiec61850 HEAD (v1.6.3-0-g852d5ec6)
+ARG LIBIEC61850_SHA=852d5ec6b7b434e9c7ddd1869a1959482cbe41a8
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates \

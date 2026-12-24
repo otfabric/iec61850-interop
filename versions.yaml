@@ -4,7 +4,7 @@
 # Upstreams are pinned by commit or exact version; no source archive hash is
 # recorded. Which command exists in which image: fixtures/capabilities.json.
 
-interop_version: "1.8.0"
+interop_version: "1.8.1"
 contract_version: "1.4"        # docs/CONTAINER_CONTRACT.md, semver from v1.0.0
 
 protocol:
@@ -14,7 +14,7 @@ implementations:
   libiec61850:
     upstream: "MZ Automation libiec61850"
     repository: "https://github.com/mz-automation/libiec61850"
-    revision: "6e265c54af66ea686453b6d31c4dcce1cf7ad2bd"
+    revision: "852d5ec6b7b434e9c7ddd1869a1959482cbe41a8"
     # MZ Automation also licenses libiec61850 commercially; the published
     # image is under the GPL.
     license: "GPL-3.0-only"
@@ -39,8 +39,8 @@ implementations:
   dscsystems:
     upstream: "dscsystems go-iec61850"
     repository: "https://github.com/dscsystems/go-iec61850"
-    version: "v0.6.6"
-    revision: "4833767caf3abbf1f205c4c49cd9432744beaf83"
+    version: "v0.12.0"
+    revision: "1685d9c705ae40b3fc766c7618a3ebf37dcc822d"
     license: "GPL-3.0-only"
     roles: [mms, ied, goose, sv]
     published: true
@@ -49,7 +49,7 @@ implementations:
   iec61850-rust:
     upstream: "iec61850-rust"
     repository: "https://github.com/csp0924/iec61850-rust"
-    revision: "d4e895217f367ed4caebf21611d2c16ee46035c0"
+    revision: "824e96eac2b5aa49061e407d39c67321a9adfc86"
     license: "MIT OR Apache-2.0"
     roles: [mms, ied, goose, sv]
     published: true
@@ -86,10 +86,10 @@ implementations:
 base_images:
   # Multi-arch index digests, pinned in the Dockerfiles.
   debian:
-    image: "docker.io/library/debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818"
+    image: "docker.io/library/debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c"
     used_by: [libiec61850, dscsystems, iec61850-rust, cbsigma, otfabric]
   golang:
-    image: "docker.io/library/golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5"
+    image: "docker.io/library/golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e"
     used_by: [dscsystems, cbsigma, otfabric]
   rust:
     image: "docker.io/library/rust:1.95.0-bookworm@sha256:6258907abe69656e41cd992e0b705cdcfabcbbe3db374f92ed2d47121282d4a1"

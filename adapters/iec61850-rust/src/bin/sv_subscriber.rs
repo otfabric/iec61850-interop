@@ -215,7 +215,7 @@ fn main() {
                 "datSet": asdu.dat_set,
                 "smpCnt": asdu.smp_cnt,
                 "confRev": asdu.conf_rev,
-                "refrTm": asdu.refr_tm.as_ref().map(timefmt::format_utc_ns),
+                "refrTm": asdu.refr_tm.map(|t| timefmt::format_utc_ns(&t.to_bytes())),
                 "smpSynch": asdu.smp_synch.to_byte(),
                 "smpRate": asdu.smp_rate,
                 "smpMod": asdu.smp_mod.map(sv::smp_mod_name),

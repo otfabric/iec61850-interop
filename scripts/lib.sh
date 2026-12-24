@@ -363,13 +363,6 @@ client_checks() {
 # says), nothing otherwise.
 known_report_gi() {
     case "$1/$2" in
-        # Refuses RptEna unless the client wrote Resv first (no implicit
-        # reservation of a URCB); dscsystems' client reserves explicitly.
-        dscsystems/iec61850-rust) ;;
-        */iec61850-rust)
-            echo "iec61850-rust-urcb-implicit-reservation server@iec61850-rust" \
-                "https://github.com/csp0924/iec61850-rust/blob/d4e895217f367ed4caebf21611d2c16ee46035c0/crates/iec61850-server/src/reporting/service.rs" \
-                "access-denied" ;;
         # Announces data references in OptFlds and sends none.
         cbsigma/iec61850bean)
             echo "iec61850bean-report-data-references server@iec61850bean" \

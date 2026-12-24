@@ -37,7 +37,7 @@ use iec61850_hal::ethernet::linux::AfPacketSocket;
 use iec61850_hal::ethernet::{EthernetConfig, EthernetSink};
 use iec61850_model::{MmsValue, Quality};
 use iec61850_sv::{
-    encode_sav_pdu, Asdu, ChannelSample, NineTwoLE, SavPdu, SmpMod, SmpSynch, SvFrame, SvFrameHeader, VlanPriority,
+    encode_sav_pdu, Asdu, ChannelSample, NineTwoLE, SavPdu, SmpMod, SmpSynch, SvFrame, SvFrameHeader, UtcTime, VlanPriority,
     VlanTag, CHANNEL_COUNT, MAX_ASDU_PER_FRAME, SV_APP_HEADER_SIZE,
 };
 use serde_json::{json, Value};
@@ -132,26 +132,23 @@ impl Pub {
         for j in 0..self.no_asdu {
             let s = self.samples + j;
             let generic = self.profile == Profile::Generic;
-            let refr_tm = generic.then(|| {
-                timefmt::utc_from_system(self.t0_sys + Duration::from_nanos((s as f64 * self.sample_ns) as u64))
-            });
-            asdus.push(Asdu {
-                sv_id: self.sv_id.clone(),
-                dat_set: if generic { self.dataset.clone() } else { None },
-                smp_cnt: (s % self.wrap) as u16,
-                conf_rev: self.conf_rev,
-                refr_tm,
-                smp_synch: self.smp_synch,
-                smp_rate: generic.then_some(self.smp_rate),
-                sample: self.seq.clone(),
-                smp_mod: generic.then_some(self.smp_mod),
-                gm_identity: None,
-            });
+            let mut asdu = Asdu::new(self.sv_id.clone(), (s % self.wrap) as u16, self.seq.clone());
+            asdu.conf_rev = self.conf_rev;
+            asdu.smp_synch = self.smp_synch;
+            if generic {
+                let t = self.t0_sys + Duration::from_nanos((s as f64 * self.sample_ns) as u64);
+                let t = UtcTime::from_bytes(timefmt::utc_from_system(t)).map_err(|e| e.to_string())?;
+                asdu.dat_set = self.dataset.clone();
+                asdu.refr_tm = Some(t);
+                asdu.smp_rate = Some(self.smp_rate);
+                asdu.smp_mod = Some(self.smp_mod);
+            }
+            asdus.push(asdu);
         }
         self.pdu_buf.clear();
-        encode_sav_pdu(&SavPdu { asdus }, &mut self.pdu_buf).map_err(|e| e.to_string())?;
+        encode_sav_pdu(&SavPdu::new(asdus), &mut self.pdu_buf).map_err(|e| e.to_string())?;
         self.header.length = (SV_APP_HEADER_SIZE + self.pdu_buf.len()) as u16;
-        let frame = SvFrame { header: self.header.clone(), pdu_bytes: self.pdu_buf.to_vec() };
+        let frame = SvFrame::new(self.header.clone(), self.pdu_buf.to_vec());
         self.frame_buf.clear();
         frame.encode(&mut self.frame_buf).map_err(|e| e.to_string())?;
         if self.simulation {
@@ -323,15 +320,11 @@ fn main() {
     let sock = AfPacketSocket::open(&EthernetConfig::new(iface.clone()))
         .unwrap_or_else(|e| jl::fatal(1, &format!("{PROG}: raw socket on {iface} failed (needs CAP_NET_RAW): {e}")));
 
+    let mut header = SvFrameHeader::new(dst, src, app_id);
+    header.vlan = Some(VlanTag { priority: VlanPriority::new(vlan_prio as u8).unwrap(), vlan_id: vlan_id as u16 });
     let mut p = Pub {
         sock,
-        header: SvFrameHeader {
-            dst_mac: dst,
-            src_mac: src,
-            vlan: Some(VlanTag { priority: VlanPriority::new(vlan_prio as u8).unwrap(), vlan_id: vlan_id as u16 }),
-            app_id,
-            length: 0,
-        },
+        header,
         profile,
         sv_id: sv_id.clone(),
         dataset: (!dataset.is_empty()).then_some(dataset),

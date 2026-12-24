@@ -53,8 +53,8 @@ async fn create(conn: &IedConnection, ctl_ref: &str) -> Option<ControlObjectClie
 fn outcome_ok(op: &str, ctl_ref: &str, r: Result<ControlOutcome, iec61850_client::ClientError>, fallback: &str) -> bool {
     match r {
         Ok(ControlOutcome::Success) => true,
-        Ok(ControlOutcome::Failure(cause)) => {
-            jl::log(&format!("{PROG}: {op} {ctl_ref}: add cause {cause:?}"));
+        Ok(outcome) => {
+            jl::log(&format!("{PROG}: {op} {ctl_ref}: add cause {:?}", outcome.add_cause()));
             emit_error(op, Some(ctl_ref), fallback);
             false
         }
@@ -110,11 +110,12 @@ async fn select(conn: &IedConnection, ctl_ref: &str) -> bool {
         return false;
     };
     match ctrl.select().await {
-        Ok(true) => {
+        Ok(outcome) if outcome.is_success() => {
             jl::line(&format!("{{\"operation\":\"select\",\"target\":{},\"ok\":true}}", jl::q(ctl_ref)));
             true
         }
-        Ok(false) => {
+        Ok(outcome) => {
+            jl::log(&format!("{PROG}: select {ctl_ref}: add cause {:?}", outcome.add_cause()));
             emit_error("select", Some(ctl_ref), "select returned false");
             false
         }
