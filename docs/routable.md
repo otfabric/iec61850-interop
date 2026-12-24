@@ -117,9 +117,12 @@ unsecured SPDUs with `--key-id 0`, multicast with `--group`,
 event is the sender's `address:port`, IPv4 or IPv6, as go-iec61850's
 `Transport` reports it (`Frame.From`, from v1.20.0).
 
-go-iec61850 v1.38.0 writes the APDU length without its own two octets, so
-libiec61850 1.6.3 refuses its SPDUs as `malformed` (dscsystems' subscribers
-accept both forms). It reads both, so it receives every publisher here.
+The adapter's publishers send an APDU length that counts its own two octets
+(`rsession.Config.InclusiveAPDULength`, from go-iec61850 v1.39.0), the only
+form libiec61850 1.6.3 takes. That is not go-iec61850's default: by default
+it sends the length of the APDU alone, the only form libiec61850 up to 1.6.2
+takes, and libiec61850 1.6.3 refuses that as `malformed`. Its subscribers
+read both.
 
 ## What this is not
 

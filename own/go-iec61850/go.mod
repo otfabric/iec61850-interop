@@ -3,7 +3,7 @@ module github.com/otfabric/iec61850-interop/own/go-iec61850
 go 1.26.0
 
 require (
-	github.com/otfabric/go-iec61850 v1.38.0
+	github.com/otfabric/go-iec61850 v1.39.0
 	github.com/otfabric/go-mms v1.28.1
 )
 

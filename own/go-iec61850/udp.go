@@ -148,9 +148,12 @@ func (f *udpFlags) openSender(si rsession.SessionID) (*rsession.Transport, strin
 	if err != nil || !remote.Addr().IsValid() {
 		return nil, "", fmt.Errorf("--remote %q: %v", *f.remote, err)
 	}
+	// The APDU length counts its own two octets, not go-iec61850's default:
+	// the libiec61850 of this harness (1.6.3) takes no other form, and the
+	// other subscribers take both (docs/routable.md).
 	cfg := rsession.Config{
 		SI: si, RemoteAddr: remote, Interface: *f.mcastIface, MulticastTTL: *f.ttl,
-		Version: uint16(*f.version), Insecure: keys == nil,
+		Version: uint16(*f.version), Insecure: keys == nil, InclusiveAPDULength: true,
 	}
 	if keys != nil {
 		cfg.Keys = keys
