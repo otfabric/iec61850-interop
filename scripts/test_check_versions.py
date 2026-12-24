@@ -52,8 +52,8 @@ class CheckVersions(unittest.TestCase):
         self.assertFails("libiec61850: license 'GPL-3.0-only (or commercial)' is not an SPDX expression")
 
     def test_a_deprecated_identifier_is_refused(self):
-        self.edit("versions.yaml", 'revision: "4833767caf3abbf1f205c4c49cd9432744beaf83"\n    license: "GPL-3.0-only"',
-                  'revision: "4833767caf3abbf1f205c4c49cd9432744beaf83"\n    license: "GPL-3.0"')
+        self.edit("versions.yaml", 'revision: "1685d9c705ae40b3fc766c7618a3ebf37dcc822d"\n    license: "GPL-3.0-only"',
+                  'revision: "1685d9c705ae40b3fc766c7618a3ebf37dcc822d"\n    license: "GPL-3.0"')
         self.assertFails("dscsystems: license 'GPL-3.0' is not an SPDX expression")
 
     def test_a_licence_must_be_in_the_image_label(self):
@@ -77,8 +77,8 @@ class CheckVersions(unittest.TestCase):
         self.assertFails("capabilities.json: iec61850bean version 1.x is not 1.9.0")
 
     def test_a_described_version_names_the_revision(self):
-        self.edit("fixtures/capabilities.json", '"version": "1.6.2.1-89-g6e265c54"\n', '"version": "1.6.2.1-89-g0123abcd"\n')
-        self.assertFails("capabilities.json: libiec61850 version 1.6.2.1-89-g0123abcd does not name revision")
+        self.edit("fixtures/capabilities.json", '"version": "1.6.3-0-g852d5ec6"\n', '"version": "1.6.3-0-g0123abcd"\n')
+        self.assertFails("capabilities.json: libiec61850 version 1.6.3-0-g0123abcd does not name revision")
 
     def test_an_upstream_licence_is_that_of_versions_yaml(self):
         self.edit("fixtures/capabilities.json", '"license": "GPL-3.0-only"', '"license": "GPL-3.0"')

@@ -58,14 +58,9 @@ fn load_model(path: &str) -> Result<IedModel, BoxErr> {
 fn resolve_da(model: &IedModel, iec_path: &str) -> Option<DataAttribute> {
     let r = ObjectRef::parse_iec(iec_path).ok()?;
     match model.node_by_object_ref(&r)? {
-        NodeRef::Da(da) => Some(DataAttribute {
-            name: da.name.clone(),
-            fc: da.fc,
-            ty: da.ty,
-            trg_ops: da.trg_ops,
-            value: da.value.clone(),
-            children: Vec::new(),
-        }),
+        NodeRef::Da(da) => {
+            Some(DataAttribute::with_shared_value(da.name.clone(), da.fc, da.ty, da.trg_ops, da.value.clone()))
+        }
         _ => None,
     }
 }
@@ -193,14 +188,10 @@ fn register_controls(server: &IedServer, domain: &str) -> Result<(), BoxErr> {
         let cm = resolve_da(&model, &format!("{base}.ctlModel")).ok_or_else(|| format!("{base}.ctlModel not in model"))?;
         let ctl_model = ctl_model_of(&cm).ok_or_else(|| format!("{base}.ctlModel is not a control model"))?;
         let st_val = resolve_da(&model, &format!("{base}.stVal")).ok_or_else(|| format!("{base}.stVal not in model"))?;
-        let obj = ControlObject::new(ControlObjectConfig {
-            name: do_name.into(),
-            ln_name: "GGIO1".into(),
-            domain: domain.into(),
-            ctl_model,
-            sbo_timeout_ms: 30_000,
-            sbo_class: SboClass::OperateOnce,
-        });
+        let mut config = ControlObjectConfig::new(do_name, "GGIO1", domain, ctl_model);
+        config.sbo_timeout_ms = 30_000;
+        config.sbo_class = SboClass::OperateOnce;
+        let obj = ControlObject::new(config);
         let entry = ControlObjectEntry::new(obj)
             .with_check(Arc::new(AlwaysAcceptCheckHandler) as Arc<dyn CheckHandler>)
             .with_wait(Arc::new(AlwaysAcceptWaitHandler) as Arc<dyn WaitForExecutionHandler>)
@@ -272,10 +263,13 @@ fn main() {
     wap.set(FC::Sp, true);
 
     let addr: SocketAddr = ([0, 0, 0, 0], port as u16).into();
+    let mut config = IedServerConfig::default();
+    config.max_mms_connections = 10;
+    config.write_access_policies = wap;
     let server = IedServer::builder()
         .model(Arc::new(model))
         .bind(addr)
-        .config(IedServerConfig { max_mms_connections: 10, write_access_policies: wap, ..Default::default() })
+        .config(config)
         .build()
         .unwrap_or_else(|e| jl::fatal(1, &format!("{PROG}: IedServer: {e}")));
     register_control_blocks(&server, &domain).unwrap_or_else(|e| jl::fatal(1, &format!("{PROG}: {e}")));

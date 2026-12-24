@@ -311,8 +311,11 @@ static void peek_spdu(const uint8_t* b, int n, Peek* p)
     int end = pos + (int) plen;
     while (pos < end) {
         if (pos + 6 > end) { snprintf(p->detail, sizeof(p->detail), "truncated payload element"); return; }
-        int len = b[pos + 4] << 8 | b[pos + 5];
-        if (len > end - pos - 6) { snprintf(p->detail, sizeof(p->detail), "APDU length %d past the payload", len); return; }
+        /* The length counts its own two octets (since 1.6.3 RSession reads
+         * it so, as it always wrote it). */
+        int len = (b[pos + 4] << 8 | b[pos + 5]) - 2;
+        if (len < 0) { snprintf(p->detail, sizeof(p->detail), "APDU length %d", len + 2); return; }
+        if (len > end - pos - 6) { snprintf(p->detail, sizeof(p->detail), "APDU length %d past the payload", len + 2); return; }
         if ((b[pos] == 0x81 || b[pos] == 0x82) && p->count < RUDP_MAX_ELEMENTS) {
             p->elements[p->count].type = b[pos];
             p->elements[p->count].simulation = b[pos + 1] != 0;

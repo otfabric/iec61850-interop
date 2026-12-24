@@ -12,19 +12,19 @@
 # The upstream pin is the require line of adapters/dscsystems/go.mod
 # (DSCSYSTEMS_SHA below documents the same commit and is checked against it).
 
-ARG GOLANG_DIGEST=sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5
-ARG DEBIAN_DIGEST=sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818
+ARG GOLANG_DIGEST=sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
+ARG DEBIAN_DIGEST=sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # ---------------------------------------------------------------------------
 # Stage 1: build the adapter programs (pure Go, no cgo)
 # ---------------------------------------------------------------------------
-FROM golang:1.27.3-bookworm@${GOLANG_DIGEST} AS build
+FROM golang:1.27.5-bookworm@${GOLANG_DIGEST} AS build
 
-# dscsystems/go-iec61850 v0.6.6 (commit 4833767). go.mod must require
+# dscsystems/go-iec61850 v0.12.0 (commit 1685d9c). go.mod must require
 # DSCSYSTEMS_VERSION (a tag, or the pseudo-version of an untagged commit),
 # and the module proxy must say it is commit DSCSYSTEMS_SHA.
-ARG DSCSYSTEMS_VERSION=v0.6.6
-ARG DSCSYSTEMS_SHA=4833767caf3abbf1f205c4c49cd9432744beaf83
+ARG DSCSYSTEMS_VERSION=v0.12.0
+ARG DSCSYSTEMS_SHA=1685d9c705ae40b3fc766c7618a3ebf37dcc822d
 
 WORKDIR /src
 COPY adapters/dscsystems/go.mod adapters/dscsystems/go.sum ./

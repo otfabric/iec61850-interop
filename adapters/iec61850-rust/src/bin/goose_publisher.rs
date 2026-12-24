@@ -15,8 +15,8 @@
 //
 // --test sets goosePdu field [7] (GoosePublisher::set_simulation, the
 // ASN.1 name of that field). --simulation sets the Edition 2 S bit (MSB
-// of Reserved1), for which upstream has no API: the adapter sets it in
-// the encoded frame.
+// of Reserved1). Upstream sets both with set_simulation and the contract
+// keeps them apart, so the adapter writes the S bit in the encoded frame.
 //
 // Exit codes: 0 stop or signal, 1 argument or socket error.
 
@@ -25,7 +25,7 @@ use std::sync::mpsc;
 use std::time::{Duration, Instant, SystemTime};
 
 use bytes::BytesMut;
-use iec61850_goose::{CommParameters, GooseFrame, GooseFrameHeader, GoosePdu, GoosePublisher, VlanPriority, VlanTag};
+use iec61850_goose::{CommParameters, GooseFrame, GooseFrameHeader, GoosePdu, GoosePublisher, UtcTime, VlanPriority, VlanTag};
 use iec61850_hal::ethernet::linux::AfPacketSocket;
 use iec61850_hal::ethernet::{EthernetConfig, EthernetSink};
 use iec61850_model::MmsValue;
@@ -79,6 +79,7 @@ struct Pub {
 
 impl Pub {
     fn set_timestamp(&mut self, t: [u8; 8]) {
+        let t = UtcTime::from_bytes(t).expect("timefmt writes a valid time quality");
         match &mut self.enc {
             Encoder::Publisher(p) => p.set_timestamp(t),
             Encoder::Raw { pdu, .. } => pdu.t = t,
@@ -112,10 +113,9 @@ impl Pub {
         let tal = 2 * interval;
         match self.encode(tal) {
             Ok(mut frame) => {
-                if self.simulation {
-                    // Reserved1 MSB: APDU = 12 + 4 (802.1Q) + 2 (EtherType); octet 4.
-                    frame[12 + 4 + 2 + 4] |= 0x80;
-                }
+                // Reserved1 MSB: APDU = 12 + 4 (802.1Q) + 2 (EtherType); octet 4.
+                let reserved1 = &mut frame[12 + 4 + 2 + 4];
+                *reserved1 = if self.simulation { *reserved1 | 0x80 } else { *reserved1 & 0x7f };
                 match self.sock.send(&frame) {
                     Ok(_) => {
                         jl::emit(&json!({"event":"published","stNum":self.st_num,"sqNum":self.sq_num,"timeAllowedToLive":tal}));
@@ -232,23 +232,14 @@ fn main() {
     let comm = CommParameters::new(app_id, dst).with_vlan(vlan).with_src_mac(src);
     let go_id = go_id.unwrap_or_else(|| gocb_ref.clone());
     let enc = if dataset.is_empty() {
-        Encoder::Raw {
-            header: GooseFrameHeader { dst_mac: dst, src_mac: src, vlan: Some(vlan), app_id, length: 8 },
-            pdu: GoosePdu {
-                gocb_ref: gocb_ref.clone(),
-                time_allowed_to_live: 0,
-                dat_set: String::new(),
-                go_id: Some(go_id.clone()),
-                t: [0; 8],
-                st_num: 1,
-                sq_num: 0,
-                simulation: test,
-                conf_rev: conf_rev as u32,
-                nds_com,
-                num_dataset_entries: 0,
-                all_data: Vec::new(),
-            },
-        }
+        let mut header = GooseFrameHeader::new(dst, src, app_id);
+        header.vlan = Some(vlan);
+        let mut pdu = GoosePdu::new(gocb_ref.clone(), "", Vec::new());
+        pdu.go_id = go_id.clone();
+        pdu.simulation = test;
+        pdu.conf_rev = conf_rev as u32;
+        pdu.nds_com = nds_com;
+        Encoder::Raw { header, pdu }
     } else {
         let mut p = GoosePublisher::new(comm, gocb_ref.clone(), Some(go_id), dataset.clone(), conf_rev as u32)
             .unwrap_or_else(|e| jl::fatal(1, &format!("{PROG}: GoosePublisher: {e}")));

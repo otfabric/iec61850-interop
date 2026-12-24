@@ -53,7 +53,7 @@ class Capabilities(unittest.TestCase):
 
     def test_a_string_where_an_object_belongs_fails(self):
         caps = self.caps()
-        caps["upstreams"]["dscsystems"] = "v0.6.6"
+        caps["upstreams"]["dscsystems"] = "v0.12.0"
         failures, out = self.check(caps)
         self.assertGreater(failures, 0)
         self.assertIn("$.upstreams.dscsystems: str where the schema wants object", out)
@@ -62,7 +62,7 @@ class Capabilities(unittest.TestCase):
         for key, value, message in (
             ("schemaVersion", 2, "$.schemaVersion: 2 is not 1"),
             ("schemaVersion", True, "$.schemaVersion: True is not 1"),
-            ("adapterVersion", "v1.8.0", "does not match"),
+            ("adapterVersion", "v1.8.1", "does not match"),
             ("fixtureRevision", "", "does not match"),
         ):
             with self.subTest(key=key, value=value):

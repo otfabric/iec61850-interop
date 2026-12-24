@@ -24,6 +24,22 @@ Tags are immutable. A fix is a new version.
 
 ---
 
+## v1.8.1
+
+**Date:** 2026-12-24
+**Previous release:** v1.8.0
+
+### Changed
+
+- libiec61850 v1.6.3 (`852d5ec6`, was `6e265c54`). Its R-GOOSE/R-SV session (`RSession`) now reads the APDU length as counting its own two octets, which is what it always sent, so libiec61850 receives its own R-GOOSE and R-SV; an SPDU whose APDU length counts the APDU alone is refused as `malformed`. The signature length of HMAC-SHA256-256 is 32 (was 16). **Consumers:** a publisher that writes the APDU length without the two octets reached libiec61850 up to v1.8.0 of this harness and does not reach it from this version on (docs/routable.md).
+- dscsystems/go-iec61850 v0.12.0 (was v0.6.6). Its R-GOOSE/R-SV publishers count the two octets of the APDU length too; its subscribers accept both forms.
+- iec61850-rust `824e96e` (v0.4.0-1-g824e96e, was `d4e8952`, v0.2.0). An RptEna on an unreserved URCB reserves it; the `abort` step of the MMS client sends an ACSE ABRT; smpMod is encoded in two octets, as the other publishers do, so the generic SV stream no longer reaches libiec61850's subscriber, which accepts one octet only (a known limitation of libiec61850, docs/sv.md).
+- Base images debian:bookworm-slim and golang:1.27.5-bookworm at their current digests.
+- `fixtures/capabilities.json`: the known limitations that these versions fix are gone (libiec61850's APDU length and HMAC-SHA256-256 signature length; iec61850-rust's implicit URCB reservation, abort, DatSet and GetBRCBValues). `scripts/interop.sh` no longer has the waivers `libiec61850-rsession-apdu-length` and `iec61850-rust-urcb-implicit-reservation`: those pairs must pass.
+- The contract (1.4) and the fixtures are unchanged, as is iec61850bean 1.9.0.
+
+---
+
 ## v1.8.0
 
 **Date:** 2026-11-16

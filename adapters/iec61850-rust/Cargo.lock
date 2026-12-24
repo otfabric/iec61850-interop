@@ -70,8 +70,8 @@ checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
 
 [[package]]
 name = "iec61850-asn1"
-version = "0.2.0"
-source = "git+https://github.com/csp0924/iec61850-rust?rev=d4e895217f367ed4caebf21611d2c16ee46035c0#d4e895217f367ed4caebf21611d2c16ee46035c0"
+version = "0.4.0"
+source = "git+https://github.com/csp0924/iec61850-rust?rev=824e96eac2b5aa49061e407d39c67321a9adfc86#824e96eac2b5aa49061e407d39c67321a9adfc86"
 dependencies = [
  "bytes",
  "thiserror",
@@ -80,8 +80,8 @@ dependencies = [
 
 [[package]]
 name = "iec61850-client"
-version = "0.2.0"
-source = "git+https://github.com/csp0924/iec61850-rust?rev=d4e895217f367ed4caebf21611d2c16ee46035c0#d4e895217f367ed4caebf21611d2c16ee46035c0"
+version = "0.4.0"
+source = "git+https://github.com/csp0924/iec61850-rust?rev=824e96eac2b5aa49061e407d39c67321a9adfc86#824e96eac2b5aa49061e407d39c67321a9adfc86"
 dependencies = [
  "bitflags",
  "bytes",
@@ -95,8 +95,8 @@ dependencies = [
 
 [[package]]
 name = "iec61850-goose"
-version = "0.2.0"
-source = "git+https://github.com/csp0924/iec61850-rust?rev=d4e895217f367ed4caebf21611d2c16ee46035c0#d4e895217f367ed4caebf21611d2c16ee46035c0"
+version = "0.4.0"
+source = "git+https://github.com/csp0924/iec61850-rust?rev=824e96eac2b5aa49061e407d39c67321a9adfc86#824e96eac2b5aa49061e407d39c67321a9adfc86"
 dependencies = [
  "bytes",
  "iec61850-asn1",
@@ -108,8 +108,8 @@ dependencies = [
 
 [[package]]
 name = "iec61850-hal"
-version = "0.2.0"
-source = "git+https://github.com/csp0924/iec61850-rust?rev=d4e895217f367ed4caebf21611d2c16ee46035c0#d4e895217f367ed4caebf21611d2c16ee46035c0"
+version = "0.4.0"
+source = "git+https://github.com/csp0924/iec61850-rust?rev=824e96eac2b5aa49061e407d39c67321a9adfc86#824e96eac2b5aa49061e407d39c67321a9adfc86"
 dependencies = [
  "libc",
  "thiserror",
@@ -117,9 +117,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "iec61850-interop-iec61850-rust"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "iec61850-client",
+ "iec61850-goose",
+ "iec61850-hal",
+ "iec61850-mms",
+ "iec61850-model",
+ "iec61850-scl",
+ "iec61850-server",
+ "iec61850-sv",
+ "libc",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "iec61850-mms"
-version = "0.2.0"
-source = "git+https://github.com/csp0924/iec61850-rust?rev=d4e895217f367ed4caebf21611d2c16ee46035c0#d4e895217f367ed4caebf21611d2c16ee46035c0"
+version = "0.4.0"
+source = "git+https://github.com/csp0924/iec61850-rust?rev=824e96eac2b5aa49061e407d39c67321a9adfc86#824e96eac2b5aa49061e407d39c67321a9adfc86"
 dependencies = [
  "bytes",
  "iec61850-asn1",
@@ -132,8 +150,8 @@ dependencies = [
 
 [[package]]
 name = "iec61850-model"
-version = "0.2.0"
-source = "git+https://github.com/csp0924/iec61850-rust?rev=d4e895217f367ed4caebf21611d2c16ee46035c0#d4e895217f367ed4caebf21611d2c16ee46035c0"
+version = "0.4.0"
+source = "git+https://github.com/csp0924/iec61850-rust?rev=824e96eac2b5aa49061e407d39c67321a9adfc86#824e96eac2b5aa49061e407d39c67321a9adfc86"
 dependencies = [
  "thiserror",
  "tracing",
@@ -141,8 +159,8 @@ dependencies = [
 
 [[package]]
 name = "iec61850-scl"
-version = "0.2.0"
-source = "git+https://github.com/csp0924/iec61850-rust?rev=d4e895217f367ed4caebf21611d2c16ee46035c0#d4e895217f367ed4caebf21611d2c16ee46035c0"
+version = "0.4.0"
+source = "git+https://github.com/csp0924/iec61850-rust?rev=824e96eac2b5aa49061e407d39c67321a9adfc86#824e96eac2b5aa49061e407d39c67321a9adfc86"
 dependencies = [
  "iec61850-model",
  "quick-xml",
@@ -152,8 +170,8 @@ dependencies = [
 
 [[package]]
 name = "iec61850-server"
-version = "0.2.0"
-source = "git+https://github.com/csp0924/iec61850-rust?rev=d4e895217f367ed4caebf21611d2c16ee46035c0#d4e895217f367ed4caebf21611d2c16ee46035c0"
+version = "0.4.0"
+source = "git+https://github.com/csp0924/iec61850-rust?rev=824e96eac2b5aa49061e407d39c67321a9adfc86#824e96eac2b5aa49061e407d39c67321a9adfc86"
 dependencies = [
  "bytes",
  "iec61850-asn1",
@@ -167,8 +185,8 @@ dependencies = [
 
 [[package]]
 name = "iec61850-sv"
-version = "0.2.0"
-source = "git+https://github.com/csp0924/iec61850-rust?rev=d4e895217f367ed4caebf21611d2c16ee46035c0#d4e895217f367ed4caebf21611d2c16ee46035c0"
+version = "0.4.0"
+source = "git+https://github.com/csp0924/iec61850-rust?rev=824e96eac2b5aa49061e407d39c67321a9adfc86#824e96eac2b5aa49061e407d39c67321a9adfc86"
 dependencies = [
  "bytes",
  "iec61850-asn1",
@@ -216,24 +234,6 @@ dependencies = [
  "libc",
  "wasi",
  "windows-sys",
-]
-
-[[package]]
-name = "iec61850-interop-iec61850-rust"
-version = "0.1.0"
-dependencies = [
- "bytes",
- "iec61850-client",
- "iec61850-goose",
- "iec61850-hal",
- "iec61850-mms",
- "iec61850-model",
- "iec61850-scl",
- "iec61850-server",
- "iec61850-sv",
- "libc",
- "serde_json",
- "tokio",
 ]
 
 [[package]]

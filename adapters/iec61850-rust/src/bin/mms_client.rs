@@ -21,8 +21,8 @@
 // only part of the sequence, so every request is built here with the
 // iec61850_mms codecs for values, type specifications and journals and a
 // small BER writer (adapter::ber) for the rest, and sent with
-// MmsConnection::send_mms_pdu. The upstream client has no A-ABORT: the
-// abort of connection 3 closes the transport without one.
+// MmsConnection::send_mms_pdu. The abort of connection 3 is
+// MmsConnection::abort (ACSE ABRT).
 //
 // Exit codes: 0 sequence completed, 1 argument error, 2 connection failure.
 
@@ -1178,9 +1178,11 @@ async fn run_abort(host: &str, port: u16) {
     };
     let r = c.read_one("interop", "boolean", None).await;
     emit_read("read", "interop/boolean#before-abort", r);
-    // No A-ABORT in the upstream client: close the transport.
-    c.conn.close_raw();
-    emit_ok("abort", "");
+    // ACSE ABRT in a Session AB; the client closes the transport after it.
+    match c.conn.abort().await {
+        Ok(()) => emit_ok("abort", ""),
+        Err(_) => emit_fail("abort", "", "mms-error"),
+    }
 }
 
 async fn run_server_abort(host: &str, port: u16) {

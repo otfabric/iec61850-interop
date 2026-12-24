@@ -84,13 +84,12 @@ zero and not reported.
 
 ### Differences between the stacks
 
-- **smpMod width.** libiec61850's and dscsystems' publishers encode smpMod
-  in two octets, iec61850-rust's in one. dscsystems' and iec61850-rust's
-  subscribers read either; libiec61850's SVReceiver accepts only one octet
-  and drops an ASDU with two, so the generic stream (which carries smpMod)
-  from libiec61850 or dscsystems never reaches `libiec61850-sv-subscriber`.
-  CI checks those two pairs as known limitations: they must still fail
-  with nothing received.
+- **smpMod width.** Every publisher here encodes smpMod in two octets.
+  dscsystems' and iec61850-rust's subscribers read one or two;
+  libiec61850's SVReceiver accepts only one octet and drops an ASDU with
+  two, so the generic stream (which carries smpMod) never reaches
+  `libiec61850-sv-subscriber`. CI checks those pairs as known limitations:
+  they must still fail with nothing received.
 - **SV control blocks over MMS.** The libiec61850 and dscsystems IED
   servers expose `LLN0$MS$MSVCB02` (SvEna, MsvID, DatSet, ConfRev, SmpRate,
   OptFlds, SmpMod, DstAddress, noASDU); iec61850-rust and iec61850bean do

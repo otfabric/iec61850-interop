@@ -8,7 +8,7 @@ Pang, licensed under the MIT License or the Apache License 2.0 at your
 option (LICENSE-MIT, LICENSE-APACHE).
 
 Pinned upstream: github.com/csp0924/iec61850-rust commit
-d4e895217f367ed4caebf21611d2c16ee46035c0 (tag v0.2.0), the `rev` of the
+824e96eac2b5aa49061e407d39c67321a9adfc86 (v0.4.0-1-g824e96e, one test-only commit after tag v0.4.0), the `rev` of the
 git dependencies in Cargo.toml, locked in Cargo.lock. The crates are
 fetched at that commit when the image is built; they are neither patched
 nor vendored here.

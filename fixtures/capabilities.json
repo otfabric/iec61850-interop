@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "adapterVersion": "1.8.0",
+  "adapterVersion": "1.8.1",
   "fixtureRevision": "iec61850-v3",
   "mmsFixtureRevision": "mms-v2",
   "commands": {
@@ -52,7 +52,7 @@
   "knownLimitations": [
     {
       "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
+      "version": "1.6.3-0-g852d5ec6",
       "direction": "libiec61850-server → go-client",
       "capability": "InformationReport, listOfVariable form",
       "reason": "MmsServerConnection_sendInformationReportListOfVariables encodes a wrong length (2 trailing bytes); the adapter sends only VMD named-list reports",
@@ -60,7 +60,7 @@
     },
     {
       "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
+      "version": "1.6.3-0-g852d5ec6",
       "direction": "go-client → libiec61850-server",
       "capability": "FileOpen initialPosition",
       "reason": "LIB61850-557 rejects initialPosition past EOF, but an in-range position is still not seeked; the test asserts the unseeked content",
@@ -68,7 +68,7 @@
     },
     {
       "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
+      "version": "1.6.3-0-g852d5ec6",
       "direction": "go-client → libiec61850-server",
       "capability": "DeleteNamedVariableList scopeOfDelete domain/vmd (DeleteAll*NVLs)",
       "reason": "only scopeOfDelete specific is implemented; bulk deletes are answered with an Access-class ServiceError",
@@ -76,7 +76,7 @@
     },
     {
       "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
+      "version": "1.6.3-0-g852d5ec6",
       "direction": "go-client → libiec61850-server",
       "capability": "ObtainFile",
       "reason": "the server fetches the source file from the client with FileOpen/FileRead (role reversal), which go-mms does not serve; the request fails with a File-class ServiceError",
@@ -84,7 +84,7 @@
     },
     {
       "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
+      "version": "1.6.3-0-g852d5ec6",
       "direction": "libiec61850-client → go-server",
       "capability": "FileOpen response without lastModified",
       "reason": "the client's FileOpen response handler leaves lastModified uninitialised when the optional field is absent; the test asserts size and content only",
@@ -100,7 +100,7 @@
     },
     {
       "stack": "dscsystems",
-      "version": "v0.6.6",
+      "version": "v0.12.0",
       "direction": "go-client → dscsystems-server",
       "capability": "Alternate access indexRange (read and write)",
       "reason": "mms.ParseAlternateAccess refuses a selection of more than one element (ErrAlternateAccessUnsupported); the adapter answers DataAccessError object-access-unsupported. Single elements and components work",
@@ -108,7 +108,7 @@
     },
     {
       "stack": "dscsystems",
-      "version": "v0.6.6",
+      "version": "v0.12.0",
       "direction": "dscsystems-client → go-server",
       "capability": "Alternate access read/write (array element, index range, component)",
       "reason": "mms.Conn Read and Write take whole variables only; the client emits ok:false error unsupported for these steps",
@@ -116,7 +116,7 @@
     },
     {
       "stack": "dscsystems",
-      "version": "v0.6.6",
+      "version": "v0.12.0",
       "direction": "dscsystems-client → go-server",
       "capability": "Write to a named variable list",
       "reason": "mms.Conn Write takes a list of variables, not a variableListName; the step is unsupported and the reads that check its effect (including the InformationReport values) see the unwritten values",
@@ -124,7 +124,7 @@
     },
     {
       "stack": "dscsystems",
-      "version": "v0.6.6",
+      "version": "v0.12.0",
       "direction": "dscsystems-client → go-server",
       "capability": "Association-specific named variable lists",
       "reason": "the client has no aa-specific ObjectName or name-list scope; define, attributes, read, write, delete and get-name-list in aa scope are unsupported",
@@ -132,7 +132,7 @@
     },
     {
       "stack": "dscsystems",
-      "version": "v0.6.6",
+      "version": "v0.12.0",
       "direction": "dscsystems-client → go-server",
       "capability": "FileOpen lastModified",
       "reason": "FileOpenAt drops the lastModified attribute of the response; the client reports 0",
@@ -140,7 +140,7 @@
     },
     {
       "stack": "dscsystems",
-      "version": "v0.6.6",
+      "version": "v0.12.0",
       "direction": "go-client → dscsystems-ied-server",
       "capability": "Write of FC ST (and the dchg report it would trigger)",
       "reason": "server.WithWritableFCs ignores ST/MX/OR/EX/SG by design (status is read-only in IEC 61850-7-2), so the write is always object-access-denied; the libiec61850 server denies it as well today",
@@ -148,15 +148,7 @@
     },
     {
       "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
-      "direction": "* → iec61850-rust-ied-server (all reporters but dscsystems', which reserves first)",
-      "capability": "SetURCBValues RptEna=true without prior Resv (implicit URCB reservation)",
-      "reason": "the upstream reporting service follows Edition 2.1 strictly: RptEna on an unreserved URCB is refused with object-access-denied, so enable-only clients (libiec61850 style) get access-denied. Waiver iec61850-rust-urcb-implicit-reservation of the GI report checks (scripts/lib.sh known_report_gi)",
-      "reproducedBy": ""
-    },
-    {
-      "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
+      "version": "v0.4.0-1-g824e96e",
       "direction": "go-client → iec61850-rust-ied-server",
       "capability": "Write of FC ST (and the dchg report it would trigger)",
       "reason": "the upstream server always denies ST writes (object-access-denied); the libiec61850 and dscsystems servers deny it as well",
@@ -164,15 +156,7 @@
     },
     {
       "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
-      "direction": "iec61850-rust-client → go-server",
-      "capability": "Abort (A-ABORT)",
-      "reason": "the upstream MMS client has no abort primitive; the adapter's abort step only closes the transport (output line unchanged)",
-      "reproducedBy": ""
-    },
-    {
-      "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
+      "version": "v0.4.0-1-g824e96e",
       "direction": "go-client → iec61850-rust-server",
       "capability": "ObtainFile",
       "reason": "role reversal: go-mms does not serve files, so the server answers a File-class error (file-other) after 5 s, as libiec61850 does",
@@ -180,7 +164,7 @@
     },
     {
       "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
+      "version": "v0.4.0-1-g824e96e",
       "direction": "go-client → iec61850-rust-server",
       "capability": "DeleteNamedVariableList with domain/VMD scope",
       "reason": "answered object-access-unsupported, as libiec61850 does",
@@ -188,15 +172,15 @@
     },
     {
       "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
-      "direction": "libiec61850-sv-publisher / dscsystems-sv-publisher → libiec61850-sv-subscriber",
+      "version": "1.6.3-0-g852d5ec6",
+      "direction": "* → libiec61850-sv-subscriber",
       "capability": "Sampled Values ASDUs carrying smpMod (the generic stream, MSVCB02)",
-      "reason": "SVReceiver accepts smpMod only as one octet and drops an ASDU whose smpMod has two, which libiec61850's own SVPublisher and dscsystems send (iec61850-rust sends one octet); the subscriber reports and counts nothing of such a stream",
+      "reason": "SVReceiver accepts smpMod only as one octet and drops an ASDU whose smpMod has two (INT16U, IEC 61850-9-2), which every publisher here sends, libiec61850's own SVPublisher included; the subscriber reports and counts nothing of such a stream",
       "reproducedBy": "scripts/sv-crosscheck.sh … MSVCB02"
     },
     {
       "stack": "dscsystems",
-      "version": "v0.6.6",
+      "version": "v0.12.0",
       "direction": "go-client → dscsystems-ied-server",
       "capability": "MSVCB OptFlds width",
       "reason": "the MS OptFlds attribute of MSVCB02 reads as a 10-bit bit-string; the libiec61850 IED server returns 5 bits (refresh-time, reserved, sample-rate, data-set, security)",
@@ -212,7 +196,7 @@
     },
     {
       "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
+      "version": "v0.4.0-1-g824e96e",
       "direction": "go-client → iec61850-rust-ied-server",
       "capability": "SVCB over MMS (LLN0$MS$MSVCB02)",
       "reason": "the upstream server does not model SampledValueControl blocks as MMS variables (the SCL parser builds them, no server code reads them): reading MSVCB02 attributes fails with object-non-existent",
@@ -220,7 +204,7 @@
     },
     {
       "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
+      "version": "v0.4.0-1-g824e96e",
       "direction": "* → iec61850-rust-sv-subscriber, iec61850-rust-sv-publisher → *",
       "capability": "More than 10 ASDUs per SV frame",
       "reason": "iec61850-sv encodes and decodes at most 10 ASDUs per frame (MAX_ASDU_PER_FRAME): --no-asdu is limited to 1..10 and a frame with more ASDUs is rejected",
@@ -228,7 +212,7 @@
     },
     {
       "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
+      "version": "v0.4.0-1-g824e96e",
       "direction": "* → iec61850-rust-sv-subscriber",
       "capability": "SV receive buffer",
       "reason": "iec61850-hal's AF_PACKET socket does not expose its descriptor, so the receive buffer stays at the kernel default (about 40 ms of a 9-2LE stream); a longer subscriber stall drops samples",
@@ -236,7 +220,7 @@
     },
     {
       "stack": "dscsystems",
-      "version": "v0.6.6",
+      "version": "v0.12.0",
       "direction": "* → dscsystems-sv-subscriber",
       "capability": "smpRate 0 / empty datSet",
       "reason": "sv.Parse returns smpRate 0 and datSet \"\" for absent fields, so a present smpRate of 0 or an empty datSet is reported as null",
@@ -244,7 +228,7 @@
     },
     {
       "stack": "dscsystems",
-      "version": "v0.6.6",
+      "version": "v0.12.0",
       "direction": "dscsystems-client → go-server",
       "capability": "--local-tsel / --remote-tsel of dscsystems-ied-client",
       "reason": "client.Dial has no option for the COTP selectors; the client always sends T-selector 0001/0001, so the flags answer unsupported (exit 4)",
@@ -276,26 +260,10 @@
     },
     {
       "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
+      "version": "v0.4.0-1-g824e96e",
       "direction": "cbsigma-client → iec61850-rust-ied-server, iec61850-rust-client → cbsigma-ied-server",
       "capability": "MMS Initiate with an 18-bit parameterCBB",
       "reason": "iec61850-mms takes proposedParameterCBB and negotiatedParameterCBB only as 3 octets (11 bits, initiate.rs); cB-Sigma sends the 18 bits of ISO 9506-2:2003 ParameterSupportOptions (4 octets), so the server rejects the association (AARE rejected-permanent) and the client fails it (\"invalid parametercbb bit string length (expected 3, got 4)\")",
-      "reproducedBy": ""
-    },
-    {
-      "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
-      "direction": "* → iec61850-rust-ied-server",
-      "capability": "DatSet of a report control block",
-      "reason": "the DatSet of urcb0101 and brcb0101 reads \"LLN0$dsInterop\", without the logical device; IEC 61850-8-1 makes DatSet the full ObjectReference (\"InteropIEDInteropLD/LLN0$dsInterop\", as the other servers send). A client that resolves the data set from DatSet has to assume the RCB's own logical device. Found by dscsystems/go-iec61850's interop suite (v0.6.6, interop/mmsinterop) and confirmed with go-iec61850's client",
-      "reproducedBy": ""
-    },
-    {
-      "stack": "iec61850-rust",
-      "version": "v0.2.0-0-gd4e8952",
-      "direction": "* → iec61850-rust-ied-server",
-      "capability": "GetBRCBValues (Read of the whole buffered report control block)",
-      "reason": "a Read of LLN0$BR$brcb0101 as one structure is answered object-access-unsupported by design (iec61850-server service/mod.rs: \"a buffered report control block is read one attribute at a time\"); IEC 61850-8-1 maps GetBRCBValues to that Read, and the server serves it for the URCB. Single attributes (RptID, DatSet, RptEna) read fine",
       "reproducedBy": ""
     },
     {
@@ -308,15 +276,7 @@
     },
     {
       "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
-      "direction": "libiec61850-goose-publisher / libiec61850-sv-publisher → libiec61850-goose-subscriber / libiec61850-sv-subscriber (--transport udp)",
-      "capability": "R-GOOSE and R-SV between two libiec61850 RSessions",
-      "reason": "RSession writes each APDU length two octets too long (r_session.c encodePacket, payloadSize + 2) and its decoder refuses an APDU that runs past the payload: libiec61850 refuses every SPDU of its own publisher as malformed",
-      "reproducedBy": "scripts/interop.sh (udp_known), scripts/goose-crosscheck.sh and scripts/sv-crosscheck.sh with TRANSPORT=udp"
-    },
-    {
-      "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
+      "version": "1.6.3-0-g852d5ec6",
       "direction": "libiec61850-goose-publisher / libiec61850-sv-publisher (--transport udp)",
       "capability": "Session protocol version 1 sent (--session-version 1)",
       "reason": "struct sRSession has a protocolVersion field, set to 2 by RSession_create, and no function sets it; the publishers answer unsupported (exit 4). Version 1 is received",
@@ -324,7 +284,7 @@
     },
     {
       "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
+      "version": "1.6.3-0-g852d5ec6",
       "direction": "libiec61850 publishers and subscribers (--transport udp)",
       "capability": "HMAC-SHA256-80",
       "reason": "the encoder writes no signature for HMAC-SHA256-80 (unsupported signature type) and the decoder refuses every SPDU of that algorithm",
@@ -332,15 +292,7 @@
     },
     {
       "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
-      "direction": "libiec61850-goose-publisher / libiec61850-sv-publisher (--transport udp)",
-      "capability": "HMAC-SHA256-256 sent",
-      "reason": "the encoder writes a signature length octet of 16 before the 32-octet MAC; a receiver that checks it refuses the SPDU. Received HMAC-SHA256-256 verifies",
-      "reproducedBy": "go-iec61850 interop TestRGOOSE_GoSubscriber, TestRSV_GoSubscriber (v2-hmac-sha256-256)"
-    },
-    {
-      "stack": "libiec61850",
-      "version": "1.6.2.1-89-g6e265c54",
+      "version": "1.6.3-0-g852d5ec6",
       "direction": "→ libiec61850-goose-subscriber / libiec61850-sv-subscriber (--transport udp)",
       "capability": "Replay protection, unsecured SPDUs",
       "reason": "RSession keeps no replay window: a replayed SPDU is accepted again (no reject event of reason replay). A version 2 SPDU without a key is always refused, so --allow-unsecured has no effect there",
@@ -349,19 +301,19 @@
   ],
   "upstreams": {
     "libiec61850": {
-      "version": "1.6.2.1-89-g6e265c54"
+      "version": "1.6.3-0-g852d5ec6"
     },
     "iec61850bean": {
       "version": "1.9.0"
     },
     "dscsystems": {
-      "version": "v0.6.6",
-      "commit": "4833767caf3abbf1f205c4c49cd9432744beaf83",
+      "version": "v0.12.0",
+      "commit": "1685d9c705ae40b3fc766c7618a3ebf37dcc822d",
       "license": "GPL-3.0-only"
     },
     "iec61850-rust": {
-      "version": "v0.2.0-0-gd4e8952",
-      "commit": "d4e895217f367ed4caebf21611d2c16ee46035c0",
+      "version": "v0.4.0-1-g824e96e",
+      "commit": "824e96eac2b5aa49061e407d39c67321a9adfc86",
       "license": "MIT OR Apache-2.0"
     },
     "cbsigma": {

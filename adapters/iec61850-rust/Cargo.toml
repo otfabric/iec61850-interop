@@ -60,15 +60,15 @@ name = "iec61850-rust-sv-subscriber"
 path = "src/bin/sv_subscriber.rs"
 
 [dependencies]
-# csp0924/iec61850-rust v0.2.0 (d4e8952)
-iec61850-mms = { git = "https://github.com/csp0924/iec61850-rust", rev = "d4e895217f367ed4caebf21611d2c16ee46035c0" }
-iec61850-model = { git = "https://github.com/csp0924/iec61850-rust", rev = "d4e895217f367ed4caebf21611d2c16ee46035c0" }
-iec61850-client = { git = "https://github.com/csp0924/iec61850-rust", rev = "d4e895217f367ed4caebf21611d2c16ee46035c0" }
-iec61850-server = { git = "https://github.com/csp0924/iec61850-rust", rev = "d4e895217f367ed4caebf21611d2c16ee46035c0", default-features = false, features = ["std", "full-server"] }
-iec61850-scl = { git = "https://github.com/csp0924/iec61850-rust", rev = "d4e895217f367ed4caebf21611d2c16ee46035c0" }
-iec61850-goose = { git = "https://github.com/csp0924/iec61850-rust", rev = "d4e895217f367ed4caebf21611d2c16ee46035c0" }
-iec61850-sv = { git = "https://github.com/csp0924/iec61850-rust", rev = "d4e895217f367ed4caebf21611d2c16ee46035c0" }
-iec61850-hal = { git = "https://github.com/csp0924/iec61850-rust", rev = "d4e895217f367ed4caebf21611d2c16ee46035c0", features = ["ethernet-linux-afpacket", "transport-tokio"] }
+# csp0924/iec61850-rust v0.4.0-1-g824e96e
+iec61850-mms = { git = "https://github.com/csp0924/iec61850-rust", rev = "824e96eac2b5aa49061e407d39c67321a9adfc86" }
+iec61850-model = { git = "https://github.com/csp0924/iec61850-rust", rev = "824e96eac2b5aa49061e407d39c67321a9adfc86" }
+iec61850-client = { git = "https://github.com/csp0924/iec61850-rust", rev = "824e96eac2b5aa49061e407d39c67321a9adfc86" }
+iec61850-server = { git = "https://github.com/csp0924/iec61850-rust", rev = "824e96eac2b5aa49061e407d39c67321a9adfc86", default-features = false, features = ["std", "full-server"] }
+iec61850-scl = { git = "https://github.com/csp0924/iec61850-rust", rev = "824e96eac2b5aa49061e407d39c67321a9adfc86" }
+iec61850-goose = { git = "https://github.com/csp0924/iec61850-rust", rev = "824e96eac2b5aa49061e407d39c67321a9adfc86" }
+iec61850-sv = { git = "https://github.com/csp0924/iec61850-rust", rev = "824e96eac2b5aa49061e407d39c67321a9adfc86" }
+iec61850-hal = { git = "https://github.com/csp0924/iec61850-rust", rev = "824e96eac2b5aa49061e407d39c67321a9adfc86", features = ["ethernet-linux-afpacket", "transport-tokio"] }
 
 bytes = "1"
 libc = "0.2"

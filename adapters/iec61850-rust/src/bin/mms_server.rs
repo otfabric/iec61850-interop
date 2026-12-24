@@ -991,14 +991,9 @@ impl Assoc {
         let resp = ReadJournalResponse {
             entries: sel
                 .iter()
-                .map(|e| WireJournalEntry {
-                    entry_id: e.id.to_le_bytes(),
-                    occurence_time_ms: e.time_ms,
-                    variables: vec![WireJournalVariable {
-                        data_ref: e.tag.clone(),
-                        value: e.value.clone(),
-                        reason_code: reason_byte(e.reason),
-                    }],
+                .map(|e| {
+                    let var = WireJournalVariable::new(e.tag.clone(), e.value.clone(), reason_byte(e.reason));
+                    WireJournalEntry::new(e.id.to_le_bytes(), e.time_ms, vec![var])
                 })
                 .collect(),
             more_follows: None,
@@ -1215,7 +1210,7 @@ async fn serve(stream: TcpStream, model: Arc<Mutex<Model>>) -> R<()> {
     }
     let mut mms = MmsServerConnection::new();
     match parse_message(&mms, &InitDispatcher, &initiate) {
-        MessageOutcome::SendInitiateResponse { response_bytes, params } => {
+        MessageOutcome::SendInitiateResponse { response_bytes, params, .. } => {
             mms.set_negotiated(params);
             let mut aare = BytesMut::new();
             encode_aare(0, Some(&response_bytes), 3, &mut aare);
@@ -1298,7 +1293,7 @@ async fn serve(stream: TcpStream, model: Arc<Mutex<Model>>) -> R<()> {
         }
         match parse_message(&a.mms, &InitDispatcher, &inner) {
             MessageOutcome::SendBytes(b) => a.send_mms(&b).await?,
-            MessageOutcome::SendConcludeResponse { response_bytes } => {
+            MessageOutcome::SendConcludeResponse { response_bytes, .. } => {
                 a.send_mms(&response_bytes).await?;
                 a.mms.mark_concluded();
                 let mut f = BytesMut::new();
